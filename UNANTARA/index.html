@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="id">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Universitas Negeri Antasari — Portal Resmi</title>
+	<meta name="description" content="Portal resmi Universitas Negeri Antasari (UNANTARA)" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+	<style>
+		:root{
+			--royal-blue:#0b3d91; /* royal blue */
+			--gold:#c9a43a; /* warm gold */
+			--deep:#05060a; /* near-black accent */
+			--muted:#e9eef6;
+			--glass: rgba(11,61,145,0.08);
+			--card-bg: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+			--max-width:1200px;
+		}
+		*{box-sizing:border-box}
+		html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;color:var(--muted);background:linear-gradient(180deg,#03102a 0%, #07132a 100%);}
+		a{color:inherit}
+		header{position:relative;overflow:hidden}
+		/* Hero */
+		.hero{
+			min-height:86vh;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:6rem 1.25rem 4rem;position:relative;color:var(--muted);
+			background-image: radial-gradient(circle at 10% 20%, rgba(201,164,58,0.06), transparent 6%), linear-gradient(180deg, rgba(3,6,18,0.35), rgba(3,6,18,0.5)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900"><rect fill="%23030a1a" width="100%" height="100%"/></svg>');
+			background-size:cover;background-position:center center;backdrop-filter:blur(2px);
+		}
+		.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(4,9,25,0.15), rgba(2,4,10,0.6));pointer-events:none}
+		.hero .container{position:relative;max-width:var(--max-width);width:100%;}
+		.badge{display:inline-flex;gap:0.6rem;align-items:center;background:linear-gradient(90deg,var(--gold),#ffd86b);color:var(--deep);padding:0.5rem 0.9rem;border-radius:999px;font-weight:700;font-size:0.9rem;box-shadow:0 6px 20px rgba(2,6,20,0.5)}
+		.logo{display:block;margin:0 auto 0.8rem;width:120px;height:auto;border-radius:8px;box-shadow:0 10px 30px rgba(2,6,20,0.45);border:2px solid rgba(255,255,255,0.04);background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01))}
+		h1{font-family:'Playfair Display',serif;font-weight:900;font-size:3rem;margin:1rem 0 0.2rem;letter-spacing:0.02em;color:var(--muted);text-shadow:0 6px 30px rgba(3,6,18,0.6)}
+		.motto{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.05rem;letter-spacing:0.12em;margin-top:0.5rem}
+		.tagline{font-size:1.15rem;color:rgba(255,255,255,0.95);margin-top:0.65rem}
+		.welcome{margin-top:1rem;max-width:900px;margin-left:auto;margin-right:auto;color:rgba(230,233,243,0.92);font-size:1.05rem}
+		/* Navigation */
+		nav{position:fixed;left:50%;transform:translateX(-50%);top:1rem;z-index:60;padding:0.4rem 0.6rem;border-radius:999px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter: blur(6px);box-shadow:0 6px 30px rgba(2,6,20,0.45)}
+		nav ul{display:flex;gap:0.5rem;list-style:none;padding:0;margin:0}
+		nav a{display:inline-block;padding:0.45rem 0.6rem;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:600;font-size:0.95rem}
+		nav a:hover,nav a.active{background:rgba(255,255,255,0.03);color:var(--gold);box-shadow:0 4px 18px rgba(11,61,145,0.12)}
+
+		main{max-width:var(--max-width);margin:0 auto;padding:2.25rem 1rem}
+		section{padding:3.5rem 0;border-top:1px solid rgba(255,255,255,0.02);position:relative}
+		.section-head{display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem}
+		.section-head h2{font-family:'Playfair Display',serif;color:var(--gold);margin:0;font-size:1.6rem}
+		.section-sub{color:rgba(230,233,243,0.85);font-weight:500}
+
+		.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+		.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);padding:1.25rem;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,20,0.45);transition:transform .45s cubic-bezier(.2,.9,.2,1),box-shadow .45s}
+		.card:hover{transform:translateY(-8px);box-shadow:0 18px 60px rgba(2,6,20,0.6)}
+		.faculty-icon{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:grid;place-items:center;color:var(--gold);font-size:1.4rem;border:1px solid rgba(255,255,255,0.025)}
+		.faculty-title{font-family:'Playfair Display',serif;color:var(--royal-blue);font-size:1.05rem;margin:0}
+			.faculty-list{margin-top:0.6rem;color:rgba(230,233,243,0.85)}
+			.prodi-list{margin-top:0.8rem;display:flex;flex-wrap:wrap;gap:0.5rem}
+			.prodi-badge{display:inline-block;background:linear-gradient(180deg, rgba(201,164,58,0.06), rgba(255,255,255,0.01));border:1px solid rgba(201,164,58,0.12);color:var(--gold);padding:0.35rem 0.65rem;border-radius:999px;font-weight:700;font-size:0.95rem;box-shadow:0 6px 18px rgba(2,6,20,0.18)}
+
+		/* Stats */
+		.stats{display:flex;gap:1rem;flex-wrap:wrap}
+		.stat{flex:1 1 140px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));padding:1rem;border-radius:12px;text-align:center}
+		.stat .num{font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold)}
+		.stat .label{color:rgba(230,233,243,0.8);margin-top:0.3rem}
+
+		/* Pamong */
+		.pamong-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;padding-top:1rem}
+		.pamong-agung{grid-column:1/5;width:320px;margin:0 auto;justify-self:center}
+		@media(max-width:1024px){.pamong-grid{grid-template-columns:repeat(2,1fr)}.pamong-agung{grid-column:1/3}}
+		@media(max-width:640px){.pamong-grid{grid-template-columns:1fr}.pamong-agung{grid-column:1}}
+        .pamong-grid{display:grid}
+		.pamong{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:2px solid rgba(201,164,58,0.12);padding:1rem;border-radius:14px;display:flex;gap:0.9rem;align-items:center}
+		.pamong .frame{width:96px;height:96px;border-radius:12px;border:4px solid var(--gold);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:grid;place-items:center}
+		.pamong h3{margin:0;font-size:1.05rem;color:var(--royal-blue)}
+		.pamong p{margin:0;color:rgba(230,233,243,0.85)}
+
+		footer{padding:2rem 1rem;text-align:center;color:rgba(230,233,243,0.6)}
+
+		/* Animations */
+		.fade-up{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.9,.2,1)}
+		.in-view{opacity:1;transform:none}
+
+		/* Responsive tweaks */
+		@media(min-width:900px){h1{font-size:4.2rem}.hero{padding-top:8rem}.motto{font-size:1.2rem}}
+		@media(max-width:640px){
+			nav{top:0.6rem;padding:0.35rem}
+			.hero{padding-top:4rem;padding-bottom:2.2rem}
+			h1{font-size:2.2rem}
+			/* Mobile spacing refinements */
+			.card{padding:0.9rem;border-radius:10px}
+			.card-grid{gap:0.9rem}
+			.prodi-list{gap:0.4rem}
+			.prodi-badge{padding:0.25rem 0.5rem;font-size:0.85rem}
+			.faculty-icon{width:46px;height:46px;font-size:1.1rem}
+			.stats{gap:0.6rem}
+			.stat{padding:0.8rem}
+			.pamong-grid{gap:1rem}
+			.pamong{padding:0.75rem}
+			.pamong .frame{width:72px;height:72px;border-width:3px}
+			.pamong-agung{width:260px}
+			.pamong-agung .frame{width:92px;height:92px;font-size:2.4rem}
+			main{padding:1.25rem 0.75rem}
+			section{padding:2rem 0}
+			nav a{padding:0.35rem 0.45rem;font-size:0.88rem}
+		}
+	</style>
+</head>
+<body>
+	<nav aria-label="Main navigation">
+		<ul>
+			<li><a href="#home" class="active">Beranda</a></li>
+			<li><a href="#sejarah">Sejarah</a></li>
+			<li><a href="#fakultas">Fakultas</a></li>
+			<li><a href="#statistik">Statistik</a></li>
+			<li><a href="#prestasi">Prestasi</a></li>
+			<li><a href="#pamong">Pamong</a></li>
+			<li><a href="https://forms.gle/2tubskM91y2mHhUu9" target="_blank" rel="noopener">Pendaftaran</a></li>
+		</ul>
+	</nav>
+
+	<header id="home" class="hero">
+		<div class="container">
+			<img src="UNANTARA%20LOGO.png" alt="Logo Universitas Negeri Antasari" class="logo" />
+			<div class="badge">UNANTARA • Resmi</div>
+			<h1>Universitas Negeri Antasari</h1>
+			<div class="tagline">Be Brave, Be Unantara!</div>
+			<div class="motto">Noble Legacy</div>
+			<p class="welcome">Salam sejahtera dari Negeri Antara — sebuah perguruan tinggi kerajaan yang menjaga cahaya ilmu, keberanian budi, dan warisan pengetahuan demi masa depan bangsa. Selamat datang, jiwa-jiwa pemberani.</p>
+			<div style="margin-top:1.2rem">
+				<a href="https://forms.gle/2tubskM91y2mHhUu9" target="_blank" rel="noopener" style="display:inline-block;background:linear-gradient(90deg,var(--gold),#ffd86b);color:var(--deep);padding:0.7rem 1.1rem;border-radius:10px;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(2,6,20,0.45)">Daftar Sekarang</a>
+			</div>
+			<div class="social" style="margin-top:0.8rem;display:flex;gap:0.6rem;justify-content:center">
+				<a href="https://instagram.com/unantara_official" target="_blank" rel="noopener" class="social-btn" style="width:40px;height:40px;border-radius:999px;display:grid;place-items:center;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);box-shadow:0 6px 20px rgba(2,6,20,0.45);color:var(--gold);text-decoration:none">
+					<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm10.5 3.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
+				</a>
+				<a href="https://t.me/unantara_official" target="_blank" rel="noopener" class="social-btn" style="width:40px;height:40px;border-radius:999px;display:grid;place-items:center;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);box-shadow:0 6px 20px rgba(2,6,20,0.45);color:var(--gold);text-decoration:none">
+					<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M22 2 9.5 13.5 8 22l4.5-3.5L22 2zM2 12l19-8-3 18-8-3-8-7z"/></svg>
+				</a>
+			</div>
+		</div>
+	</header>
+
+	<main>
+		<section id="sejarah" class="fade-up">
+			<div class="section-head">
+				<h2>Sejarah & Identitas</h2>
+				<div class="section-sub">Asal-mula, jenis, dan filosofi pembangunan kampus</div>
+			</div>
+			<div class="card" style="padding:1.6rem">
+				<p style="color:rgba(230,233,243,0.9);line-height:1.6">Universitas Negeri Antasari adalah roleplay universitas fiksi dengan identitas unik, yaitu kerajaan ilmu yang menjunjung integritas, kebangsawanan jiwa, dan ketegasan. Dikelilingi api abadi di Tugu Integritas, kampus ini berdiri di atas fondasi perjuangan Pangeran Antasari, dibangun bukan dari beton, tapi dari darah kebenaran.</p>
+			</div>
+		</section>
+
+		<section id="fakultas" class="fade-up">
+			<div class="section-head">
+				<h2>Fakultas & Program Studi</h2>
+				<div class="section-sub">Fakultas yang menaungi disiplin ilmu berskala kerajaan</div>
+			</div>
+			<div class="card-grid">
+				<article class="card" aria-labelledby="ft-title">
+					<div style="display:flex;align-items:flex-start;gap:1rem">
+						<div class="faculty-icon">⚙️</div>
+						<div>
+							<p id="ft-title" class="faculty-title">Fakultas Teknik</p>
+							<div class="faculty-list">Program Studi</div>
+							<div class="prodi-list">
+								<span class="prodi-badge">Teknik Kimia</span>
+								<span class="prodi-badge">Teknik Sipil</span>
+								<span class="prodi-badge">Teknik Mesin</span>
+							</div>
+						</div>
+					</div>
+				</article>
+
+				<article class="card" aria-labelledby="fh-title">
+					<div style="display:flex;align-items:flex-start;gap:1rem">
+						<div class="faculty-icon">⚖️</div>
+						<div>
+							<p id="fh-title" class="faculty-title">Fakultas Hukum</p>
+							<div class="faculty-list">Program Studi</div>
+							<div class="prodi-list">
+								<span class="prodi-badge">Ilmu Hukum</span>
+							</div>
+						</div>
+					</div>
+				</article>
+
+				<article class="card" aria-labelledby="fe-title">
+					<div style="display:flex;align-items:flex-start;gap:1rem">
+						<div class="faculty-icon">📈</div>
+						<div>
+							<p id="fe-title" class="faculty-title">Fakultas Ekonomi & Bisnis</p>
+							<div class="faculty-list">Program Studi</div>
+							<div class="prodi-list">
+								<span class="prodi-badge">Manajemen</span>
+								<span class="prodi-badge">Akuntansi</span>
+							</div>
+						</div>
+					</div>
+				</article>
+			</div>
+		</section>
+
+		<section id="statistik" class="fade-up">
+			<div class="section-head">
+				<h2>Statistik Universitas</h2>
+			</div>
+			<div class="stats">
+				<div class="stat card">
+					<div class="num" data-target="3">3</div>
+					<div class="label">Total Fakultas</div>
+				</div>
+				<div class="stat card">
+					<div class="num" data-target="6">6</div>
+					<div class="label">Total Program Studi</div>
+				</div>
+				<div class="stat card">
+					<div class="num" data-target="0">0</div>
+					<div class="label">Total Dosen</div>
+				</div>
+				<div class="stat card">
+					<div class="num" data-target="0">0</div>
+					<div class="label">Total Mahasiswa</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="prestasi" class="fade-up">
+			<div class="section-head">
+				<h2>Prestasi & Event</h2>
+			</div>
+			<div class="card">
+				<h3 style="margin-top:0;color:var(--royal-blue)">Prestasi Akademik</h3>
+				<p style="line-height:1.6;color:rgba(230,233,243,0.9)">Pada tahun 2024, Universitas Negeri Antasari dianugerahi “Tahta Ilmu Asia”, gelar prestisius yang diberikan kepada satu universitas di seluruh benua Asia atas dedikasi luar biasa dalam inovasi pendidikan, integritas akademik, dan kepemimpinan etis lulusan. Penghargaan ini menegaskan bahwa UNANTARA bukan sekadar kampus biasa, tetapi benteng terakhir kebenaran dan kebangsawanan jiwa, di mana setiap lulusan membawa warisan Api Integritas ke seluruh penjuru dunia.
+Gelar ini menjadi simbol kebanggaan bangsa dan dunia fantasi UNANTARA, menempatkan universitas setara dengan institusi elit legendaris, yang menghasilkan pemimpin visioner, peneliti brilian, dan pahlawan moral di setiap bidang. Tugu Integritas dan Festival Noble Legacy kini menjadi ikon yang dikenang sebagai monumen prestasi universal, menunjukkan bahwa Royal, Tegas, dan Berwibawa bukan sekadar motto, tetapi kenyataan yang dijalankan setiap hari oleh sivitas akademika.</p>
+
+				<hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:1rem 0">
+
+				<h3 style="color:var(--royal-blue)">Event</h3>
+				<ul style="color:rgba(230,233,243,0.9);line-height:1.6">
+					<li>Lomba Inovasi Teknologi</li>
+					<li>Lomba Debat Keadilan</li>
+					<li>Lomba Ekonomi Cepat  Tanggap (ECT)</li>
+                    <li>The Noble Challenge</li>
+                    <li>Grand Conclave</li>
+				</ul>
+			</div>
+		</section>
+
+		<section id="pamong" class="fade-up">
+			<div class="section-head">
+				<h2>Pamong Agung</h2>
+				<div class="section-sub">Lima pilar kuat UNANTARA</div>
+			</div>
+			<div class="pamong-grid">
+				<!-- Pamong Agung (Atas Center) -->
+				<div class="card pamong pamong-agung" style="align-items:flex-start;flex-direction:column;text-align:center">
+					<div class="frame" style="font-size:3rem;width:120px;height:120px;margin:0 auto">⚜️</div>
+					<div style="width:100%">
+						<h3 style="text-align:center">Mahaputra Adiguno</h3>
+						<p style="margin:0.3rem 0 0;font-weight:600;color:var(--gold);text-align:center">Pamong Agung</p>
+						<p style="margin:0.4rem 0 0;text-align:center">Mahkota Purwa — Menjaga keseimbangan filosofis, pengarah visi dan misi akademik.</p>
+					</div>
+				</div>
+
+				<!-- Pamong Teknik -->
+				<div class="card pamong" style="align-items:flex-start">
+					<div class="frame" style="font-size:2rem">🔨</div>
+					<div>
+						<h3>Senapati Ardhana</h3>
+						<p style="margin:0.3rem 0 0;font-weight:600;color:var(--gold)">Pamong Teknik</p>
+						<p style="margin:0.4rem 0 0">Palu Purwa — Mengawasi infrastruktur dan teknologi.</p>
+					</div>
+				</div>
+
+				<!-- Pamong Keadilan -->
+				<div class="card pamong" style="align-items:flex-start">
+					<div class="frame" style="font-size:2rem">📖</div>
+					<div>
+						<h3>Dyah Saraswati</h3>
+						<p style="margin:0.3rem 0 0;font-weight:600;color:var(--gold)">Pamong Keadilan</p>
+						<p style="margin:0.4rem 0 0">Buku Purwa — Pembela kebenaran dan sebagai penegak aturan</p>
+					</div>
+				</div>
+
+				<!-- Pamong Ekonomi -->
+				<div class="card pamong" style="align-items:flex-start">
+					<div class="frame" style="font-size:2rem">🔑</div>
+					<div>
+						<h3>Ratri Laksmi</h3>
+						<p style="margin:0.3rem 0 0;font-weight:600;color:var(--gold)">Pamong Ekonomi</p>
+						<p style="margin:0.4rem 0 0">Kunci Purwa — Mengelola ekonomi serta menjaga dana abadi </p>
+					</div>
+				</div>
+
+				<!-- Pamong Mahasiswa -->
+				<div class="card pamong" style="align-items:flex-start">
+					<div class="frame" style="font-size:2rem">💍</div>
+					<div>
+						<h3>Arya Wijaya</h3>
+						<p style="margin:0.3rem 0 0;font-weight:600;color:var(--gold)">Pamong Mahasiswa</p>
+						<p style="margin:0.4rem 0 0">Cincin Purwa — Membina karakter mahasiswa.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer>
+		<div style="max-width:var(--max-width);margin:0 auto;padding:1rem">© Universitas Negeri Antasari — Portal Resmi • Semua hak adat dan intelektual dilindungi.</div>
+	</footer>
+
+	<script>
+		// Smooth scroll for nav
+		document.querySelectorAll('nav a').forEach(a=>{
+			a.addEventListener('click',e=>{
+				const href = a.getAttribute('href') || '';
+				if(href.startsWith('#')){
+					e.preventDefault();
+					document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));
+					a.classList.add('active');
+					const el = document.querySelector(href);
+					if(el){
+						window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 64, behavior:'smooth'});
+					}
+				}
+			});
+		});
+
+		// IntersectionObserver to reveal sections
+		const io = new IntersectionObserver((entries)=>{
+			entries.forEach(e=>{
+				if(e.isIntersecting){ e.target.classList.add('in-view'); }
+			});
+		},{threshold:0.12});
+		document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
+
+		// Count-up animation
+		const counters = document.querySelectorAll('.num');
+		const runCounters = () => {
+			counters.forEach(el=>{
+				const target = +el.dataset.target;
+				const duration = 1800;
+				let start = 0;
+				const step = (timestamp, startTime) => {
+					if(!startTime) startTime = timestamp;
+					const progress = Math.min((timestamp-startTime)/duration,1);
+					el.textContent = Math.floor(progress*target);
+					if(progress<1) window.requestAnimationFrame(ts=>step(ts,startTime));
+					else el.textContent = target;
+				};
+				window.requestAnimationFrame(ts=>step(ts,null));
+			});
+		};
+		// Start counters when stats into view
+		const statsSection = document.querySelector('#statistik');
+		const statsObserver = new IntersectionObserver((entries,obs)=>{
+			entries.forEach(e=>{ if(e.isIntersecting){ runCounters(); obs.disconnect(); } });
+		},{threshold:0.2});
+		if(statsSection) statsObserver.observe(statsSection);
+
+		// Parallax subtle hero background using scroll
+		const hero = document.querySelector('.hero');
+		window.addEventListener('scroll', ()=>{
+			const sc = window.scrollY;
+			if(hero) hero.style.backgroundPosition = `center calc(50% + ${sc*0.08}px)`;
+		});
+
+		// Update nav active link on scroll
+		const sections = document.querySelectorAll('main section, header');
+		const navLinks = document.querySelectorAll('nav a');
+		const navObserver = new IntersectionObserver((entries)=>{
+			entries.forEach(entry=>{
+				if(entry.isIntersecting){
+					const id = entry.target.id || '#home';
+					navLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href')===('#'+id)));
+				}
+			});
+		},{threshold:0.35});
+		sections.forEach(s=>navObserver.observe(s));
+	</script>
+</body>
+</html>
